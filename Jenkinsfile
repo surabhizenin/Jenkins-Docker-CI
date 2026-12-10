@@ -2,9 +2,9 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY = 'localhost:5000'
-        IMAGE_NAME = 'abh-app'
-        DOCKER_CMD = '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"'
+        REGISTRY = "localhost:5000"
+        IMAGE_NAME = "abh-app"
+        PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
     }
 
     stages {
@@ -22,14 +22,14 @@ pipeline {
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "${DOCKER_CMD} build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat "${DOCKER_CMD} push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                bat "${DOCKER_CMD} push ${REGISTRY}/${IMAGE_NAME}:latest"
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
         }
     }
